@@ -28,11 +28,8 @@ class Alien(Sprite):
 
     def check_edges(self):
         """Return True if alien is at edge of screen."""
-        if self.rect.right >= self.screen.get_rect().right or self.rect.left <= 0:
-            return True
-        return False
-
-
+        screen_rect = self.screen.get_rect()
+        return (self.rect.right >= screen_rect.right) or (self.rect.left <= 0)
 
     def update(self):
         """Move the alien right or left."""

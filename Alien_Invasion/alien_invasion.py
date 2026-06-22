@@ -1,10 +1,16 @@
 import sys
+from time import sleep
+
+
 import pygame
 
+
 from settings import Settings
+from game_stats import GameStats
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+
 
 
 class AlienInvasion:
@@ -24,6 +30,11 @@ class AlienInvasion:
         self.settings.screen_height = self.screen.get_rect().height
         pygame.display.set_caption("Alien Invasion")
 
+
+        # Create an instance to store game statistics.
+        self.stats = GameStats(self)
+
+
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
@@ -34,18 +45,26 @@ class AlienInvasion:
         self.bg_color = self.settings.bg_color
 
 
+        # Start Alien Invasion in an active state.
+        self.game_active = True
+
+
+
+
 # Main game loop
 
     def run_game(self):
         """Start the main loop for the game."""
         while True:
             self._check_events()
-            self.ship.update()
-            self._update_bullets()
-            self.aliens.update()
+            
+            if self.game_active:
+                self.ship.update()
+                self._update_bullets()
+                self._update_aliens()
+
             self.update_screen()
             self.clock.tick(60)
-
 
 # Event handling
 
@@ -142,11 +161,31 @@ class AlienInvasion:
         # Update bullet positions.
         self.bullets.update()   
 
+
+        # Check if any bullets have hit an alien.
+        # If a bullet hits an alien, remove both the bullet and the alien.
+        collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
+
+
         # Get rid of bullets that have disappeared.
         for bullet in self.bullets.copy():
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
  
+        self._check_bullet_alien_collisions()
+
+
+    def _check_bullet_alien_collisions(self):
+        """Respond to bullet-alien collisions."""
+        # Remove any bullets and aliensthat have collided.      
+        collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
+
+        if not self.aliens:
+            # Destroy existing bullets and create a new fleet.
+            self.bullets.empty()
+            self._create_fleet()
+
+
 
     def _update_aliens(self):
         """Update the positions of the aliens."""
@@ -156,7 +195,50 @@ class AlienInvasion:
         # Check if any aliens have reached an edge.
         self._check_fleet_edges()
 
+        # Check if any aliens have collided with the ship.
+        if pygame.sprite.spritecollideany(self.ship, self.aliens):
+            self.stats.ships_left -= 1
+            print("Ship hit by an alien!")
+            sleep(1)
 
+            self._ship_hit()    
+
+
+
+    def _ship_hit(self):
+        """Respond to the ship being hit by an alien."""
+        if self.stats.ships_left > 0:
+            # Decrement ships_left.
+            self.stats.ships_left -= 1
+
+            # Get rid of any remaining bullets and aliens.
+            self.bullets.empty()
+            self.aliens.empty()
+
+            # Create a new fleet and center the ship.
+            self._create_fleet()
+            self.ship.center_ship()
+
+            # Pause.
+            sleep(0.5)
+
+        else:   
+            self.game_active = False
+
+
+
+    # Look for aliens hitting the bottom of the screen.
+        self._check_aliens_bottom()
+
+
+
+    def _check_aliens_bottom(self):
+        """Check if any aliens have reached the bottom of the screen."""
+        for alien in self.aliens.sprites():
+             if alien.rect.bottom >= self.settings.screen_height:
+                # Treat this the same as if the ship got hit.
+                self._ship_hit()
+                break
 
 
 # Drawing
