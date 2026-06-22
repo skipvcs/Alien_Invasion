@@ -42,6 +42,7 @@ class AlienInvasion:
             self._check_events()
             self.ship.update()
             self._update_bullets()
+            self.aliens.update()
             self.update_screen()
             self.clock.tick(60)
 
@@ -117,6 +118,23 @@ class AlienInvasion:
             current_y += 2 * alien_height
 
 
+
+    def _check_fleet_edges(self):
+        """Respond appropriately if any aliens have reached an edge."""
+        for alien in self.aliens.sprites():
+            if alien.check_edges():
+                self._change_fleet_direction()
+                break
+
+    def _change_fleet_direction(self):
+        """Drop the entire fleet and change the fleet's direction."""
+        for alien in self.aliens.sprites():
+            alien.rect.y += self.settings.fleet_drop_speed
+        self.settings.fleet_direction *= -1
+
+
+
+
 # Updates
 
     def _update_bullets(self):
@@ -129,6 +147,16 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
  
+
+    def _update_aliens(self):
+        """Update the positions of the aliens."""
+        # Update alien positions.
+        self.aliens.update()
+
+        # Check if any aliens have reached an edge.
+        self._check_fleet_edges()
+
+
 
 
 # Drawing
