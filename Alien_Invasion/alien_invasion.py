@@ -271,8 +271,7 @@ class AlienInvasion:
             # Pause.
             sleep(0.5)
 
-        else:   
-            self.game_active = False
+            
 
 
 

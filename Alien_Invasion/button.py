@@ -1,3 +1,5 @@
+import pygame
+
 class Button:
 
     """A class to build buttons for the game."""
@@ -32,4 +34,3 @@ class Button:
         self.screen.fill(self.button_color, self.rect)
         self.screen.blit(self.msg_image, self.msg_image_rect)
 
-        
