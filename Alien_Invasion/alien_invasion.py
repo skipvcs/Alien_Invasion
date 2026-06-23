@@ -107,7 +107,8 @@ class AlienInvasion:
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             # Reset the game statistics.
-            self.stats.reset_stats()    
+            self.stats.reset_stats()
+            self.sb.prep_score()
             self.game_active = True
             # Hide the mouse cursor.
             pygame.mouse.set_visible(False)
@@ -230,6 +231,14 @@ class AlienInvasion:
         # Remove any bullets and aliensthat have collided.      
         collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
 
+
+        if collisions:
+            for aliens in collisions.values():
+                self.stats.score += self.settings.alien_points * len(aliens)
+                self.sb.prep_score()
+
+
+
         if not self.aliens:
             # Destroy existing bullets and create a new fleet.
             self.bullets.empty()
@@ -315,7 +324,7 @@ class AlienInvasion:
 
         # Draw the score information.
         self.sb.show_score()
-        
+
 
 
         # Draw the play button if the game is inactive.
