@@ -211,11 +211,7 @@ class AlienInvasion:
         self.bullets.update()   
 
 
-        # Check if any bullets have hit an alien.
-        # If a bullet hits an alien, remove both the bullet and the alien.
-        collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
-
-
+        
         # Get rid of bullets that have disappeared.
         for bullet in self.bullets.copy():
             if bullet.rect.bottom <= 0:
