@@ -1,0 +1,58 @@
+Date Formats
+============
+
+datetime.strptime() must match the format of the data exactly.
+
+Examples:
+
+2021-07-01
+Format:
+%Y-%m-%d
+
+7/1/2021
+Format:
+%m/%d/%Y
+
+If the format string doesn't match the data,
+Python raises:
+
+ValueError: time data '...' does not match format '...'
+
+as a note the text book is different from the file they've given to use...
+
+
+Data:
+7/1/2021
+ ^ ^
+
+Format:
+%m/%d/%Y
+  ^ ^
+
+
+Every character has to line up:
+
+Month ✔
+Slash ✔
+Day ✔
+Slash ✔
+Year ✔
+
+If even one separator is wrong, it fails.
+
+
+
+datetime.strptime() Format Rules
+================================
+
+The format string must match the data EXACTLY.
+
+Data           Format
+------------   ----------
+2021-07-01     %Y-%m-%d
+7/1/2021       %m/%d/%Y
+07/01/2021     %m/%d/%Y
+
+Separators matter!
+
+-  ≠  /

@@ -1,0 +1,21 @@
+Starting the Python Interactive Shell
+=====================================
+
+In the terminal:
+
+python
+
+This opens the Python interpreter.
+
+Prompt:
+
+>>>
+
+Exit:
+
+exit()
+
+or
+
+Ctrl + Z
+Enter
