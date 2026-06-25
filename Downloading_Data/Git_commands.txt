@@ -1,0 +1,9 @@
+Git Commands
+================
+
+git commit --amend → modifies the last commit.
+git reset HEAD~1 → removes the last commit but keeps the work.
+git rm --cached → stops tracking a file without deleting it locally.
+
+Those are three tools that many developers don't become comfortable with until much later. You now know not just what they do, but when to use them.
+
