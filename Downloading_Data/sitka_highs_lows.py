@@ -27,8 +27,9 @@ for row in reader:
 # Plot the high and low temperatures.
 plt.style.use('seaborn-v0_8')
 fig, ax = plt.subplots(figsize=(14, 8))
-ax.plot(dates, highs, linewidth=3, color='red')
-ax.plot(dates, lows, linewidth=3, color='blue')
+ax.plot(dates, highs, linewidth=3, color='red', alpha=0.5)
+ax.plot(dates, lows, linewidth=3, color='blue', alpha=0.5)
+ax.fill_between(dates, highs, lows, facecolor='blue', alpha=0.1)
 
 
 # Format the plot.
