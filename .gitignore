@@ -7,3 +7,8 @@ pcc_3e-main/
 ~$*.docx
 
 
+# Python virtual environments
+.venv/
+venv/
+ll_env/
+
