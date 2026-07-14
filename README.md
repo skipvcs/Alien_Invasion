@@ -1,6 +1,6 @@
 # Python Crash Course
 
-A collection of Python projects completed while mastering Python fundamentals, object-oriented programming, data visualization, REST APIs, and Django web development.
+A collection of Python projects completed while building proficiency in Python fundamentals, object-oriented programming, data visualization, REST APIs, and Django web development.
 
 This repository documents my progression from core Python concepts to building complete applications while following *Python Crash Course* by Eric Matthes. Each project builds upon previous lessons and demonstrates practical software development skills using modern Python tools and workflows.
 
